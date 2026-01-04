@@ -3,26 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Java程序设计复习工具 - 程序阅读</title>
+    <title>Java程序设计复习工具 - 程序阅读题</title>
     <style>
         :root {
             --primary: #10b981;
             --primary-hover: #059669;
-            --bg: #f1f5f9;
+            --bg: #f8fafc;
             --card-bg: #ffffff;
             --code-bg: #1e293b;
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --border: #cbd5e1;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: 'Consolas', 'Monaco', 'Courier New', monospace, sans-serif;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace, "Microsoft YaHei", sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
-            padding-bottom: 3rem;
+            padding-bottom: 4rem;
         }
 
         .navbar {
@@ -32,6 +32,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
         }
 
         .nav-container {
@@ -45,116 +46,142 @@
         .logo { font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; font-family: sans-serif; }
 
         .btn-list {
-            background: #e2e8f0;
+            background: #f1f5f9;
             border: none;
             padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
+            border-radius: 0.75rem;
             cursor: pointer;
-            font-weight: 600;
+            font-weight: 700;
+            transition: all 0.2s;
         }
 
-        .progress-container { width: 100%; height: 4px; background: #e2e8f0; }
-        .progress-bar { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s; }
+        .btn-list:hover { background: #e2e8f0; }
 
-        .main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; }
+        .progress-container { width: 100%; height: 5px; background: #f1f5f9; }
+        .progress-bar { height: 100%; background: var(--primary); width: 0%; transition: width 0.4s ease; }
+
+        .main { max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; font-family: sans-serif; }
 
         .quiz-card {
             background: var(--card-bg);
-            border-radius: 1rem;
-            padding: 2rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
             border: 1px solid var(--border);
         }
 
-        .q-meta {
+        .q-tag {
             font-size: 0.75rem;
-            font-weight: 800;
+            font-weight: 900;
             color: white;
             background: var(--primary);
-            padding: 0.2rem 0.6rem;
-            border-radius: 0.5rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2rem;
             display: inline-block;
-            margin-bottom: 1rem;
-        }
-
-        .code-container {
-            background: var(--code-bg);
-            color: #f8fafc;
-            padding: 1.5rem;
-            border-radius: 0.75rem;
-            overflow-x: auto;
             margin-bottom: 1.5rem;
-            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-            line-height: 1.5;
-            font-size: 0.95rem;
+            letter-spacing: 0.05em;
         }
 
-        .code-container pre { margin: 0; }
-
-        .input-label { display: block; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-muted); }
-
-        .output-textarea {
-            width: 100%;
-            min-height: 100px;
-            padding: 1rem;
-            border: 2px solid var(--border);
-            border-radius: 0.75rem;
-            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+        .code-block {
+            background: var(--code-bg);
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            overflow-x: auto;
+            margin-bottom: 2rem;
+            font-family: 'Consolas', 'Courier New', monospace;
+            line-height: 1.6;
             font-size: 1rem;
-            margin-bottom: 1rem;
-            outline: none;
+            border: 1px solid #334155;
         }
 
-        .btn-action {
+        .input-label { display: block; font-weight: 800; margin-bottom: 0.75rem; color: var(--text-muted); font-size: 0.9rem; }
+
+        .answer-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: 1rem;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            outline: none;
+            transition: border-color 0.2s;
+            resize: vertical;
+        }
+
+        .answer-input:focus { border-color: var(--primary); }
+
+        .btn-check {
             background: var(--primary);
             color: white;
             border: none;
-            padding: 0.8rem 1.5rem;
-            border-radius: 0.5rem;
-            font-weight: 700;
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            font-weight: 800;
             cursor: pointer;
             width: 100%;
-            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
         }
 
-        .result-box {
+        .btn-check:hover { background: var(--primary-hover); transform: translateY(-1px); }
+
+        .result-panel {
             display: none;
+            margin-top: 2rem;
+            border-radius: 1.25rem;
+            animation: slideDown 0.4s ease;
+        }
+
+        .result-panel.show { display: block; }
+
+        .ans-section {
             background: #f0fdf4;
             border: 1px solid #bbf7d0;
             padding: 1.5rem;
-            border-radius: 0.75rem;
-            animation: fadeIn 0.4s ease;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
         }
 
-        .result-box.show { display: block; }
+        .ans-title { color: #166534; font-weight: 900; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+        .ans-content { white-space: pre-wrap; font-family: 'Consolas', 'Courier New', monospace; color: #14532d; font-size: 1.1rem; }
 
-        .ans-title { color: #166534; font-weight: 800; margin-bottom: 0.5rem; border-bottom: 1px solid #bbf7d0; padding-bottom: 0.3rem; }
-        .ans-content { white-space: pre-wrap; font-family: 'Consolas', 'Courier New', monospace; margin-bottom: 1rem; color: #14532d; }
-        .analysis { font-size: 0.9rem; color: #374151; line-height: 1.6; background: white; padding: 1rem; border-radius: 0.5rem; }
+        .ana-section {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 1rem;
+        }
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .ana-title { color: var(--text-main); font-weight: 900; margin-bottom: 0.5rem; }
+        .ana-content { font-size: 0.95rem; color: #475569; line-height: 1.7; }
 
-        .nav-actions { display: flex; justify-content: space-between; margin-top: 1.5rem; gap: 1rem; }
-        .btn-nav { padding: 1rem 1.5rem; border-radius: 0.75rem; border: 1px solid var(--border); background: white; font-weight: 700; cursor: pointer; flex: 1; }
-        .btn-nav:hover:not(:disabled) { background: #f8fafc; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .nav-controls { display: flex; justify-content: space-between; margin-top: 2rem; gap: 1rem; }
+        .btn-nav { padding: 1rem 2rem; border-radius: 1rem; border: 1px solid var(--border); background: white; font-weight: 700; cursor: pointer; flex: 1; transition: all 0.2s; }
+        .btn-nav:hover:not(:disabled) { background: #f8fafc; border-color: var(--primary); color: var(--primary); }
         .btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
-        .btn-next { background: var(--primary); color: white; border: none; }
+        .btn-next-step { background: var(--primary); color: white; border: none; }
 
-        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: none; align-items: center; justify-content: center; padding: 1rem; }
+        .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 1rem; }
         .overlay.show { display: flex; }
-        .modal { background: white; width: 100%; max-width: 600px; border-radius: 1rem; overflow: hidden; }
-        .grid { padding: 1rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; max-height: 50vh; overflow-y: auto; }
-        .grid-item { aspect-ratio: 1.5; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 0.5rem; cursor: pointer; font-weight: 700; }
-        .grid-item.viewed { background: #dcfce7; color: #166534; }
-        .grid-item.current { background: var(--primary); color: white; }
+        .modal { background: white; width: 100%; max-width: 600px; border-radius: 2rem; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        .grid { padding: 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; max-height: 60vh; overflow-y: auto; }
+        .grid-item { aspect-ratio: 1.2; display: flex; align-items: center; justify-content: center; border: 2px solid var(--border); border-radius: 0.75rem; cursor: pointer; font-weight: 800; transition: all 0.2s; }
+        .grid-item.viewed { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+        .grid-item.current { background: var(--primary); border-color: var(--primary); color: white; }
     </style>
 </head>
 <body>
 
 <nav class="navbar">
     <div class="nav-container">
-        <div class="logo">💻 程序阅读题 (12题版)</div>
-        <div id="stats" style="font-size: 0.9rem; font-weight: 600;">进度: 1 / 12</div>
+        <div class="logo">☕ Java程序阅读复习</div>
+        <div id="stats" style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted);">进度: 1 / 12</div>
         <button class="btn-list" onclick="toggleMenu()">题目列表</button>
     </div>
 </nav>
@@ -163,115 +190,120 @@
 </div>
 
 <main class="main">
-    <div class="quiz-card">
-        <div class="q-meta" id="qNumber">题目 1</div>
-        <div class="code-container">
-            <pre><code id="codeBlock"></code></pre>
-        </div>
+    <div class="quiz-card" id="mainCard">
+        <div class="q-tag" id="qNumTag">题目 1</div>
+        <div class="code-block" id="codeArea"></div>
 
-        <label class="input-label">写出运行结果：</label>
-        <textarea class="output-textarea" id="userInput" placeholder="在此输入你推导的程序输出..."></textarea>
+        <label class="input-label">请在下方推导运行结果：</label>
+        <textarea class="answer-input" id="userInput" placeholder="输入预期的控制台输出..."></textarea>
         
-        <button class="btn-action" id="revealBtn" onclick="showAnswer()">核对标准答案</button>
+        <button class="btn-check" id="checkBtn" onclick="revealAnswer()">查看标准答案</button>
 
-        <div class="result-box" id="resultBox">
-            <div class="ans-title">✅ 资料标准输出</div>
-            <div class="ans-content" id="ansContent"></div>
-            <div class="ans-title">🔍 逻辑解析</div>
-            <div class="analysis" id="analysisContent"></div>
+        <div class="result-panel" id="resultPanel">
+            <div class="ans-section">
+                <div class="ans-title">✅ 资料标准答案</div>
+                <pre class="ans-content" id="standardAns"></pre>
+            </div>
+            <div class="ana-section">
+                <div class="ana-title">🔍 逻辑解析</div>
+                <div class="ana-content" id="analysisText"></div>
+            </div>
         </div>
     </div>
 
-    <div class="nav-actions">
-        <button class="btn-nav" id="prevBtn" onclick="prevQ()">上一题</button>
-        <button class="btn-nav btn-next" id="nextBtn" onclick="nextQ()">下一题</button>
+    <div class="nav-controls">
+        <button class="btn-nav" id="prevBtn" onclick="prevQuestion()" disabled>上一题</button>
+        <button class="btn-nav btn-next-step" id="nextBtn" onclick="nextQuestion()">下一题</button>
     </div>
 </main>
 
 <div class="overlay" id="menuOverlay">
     <div class="modal">
-        <div style="padding: 1rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between;">
-            <h3 style="margin: 0;">题目跳转 (缺失7,8,9)</h3>
-            <button onclick="toggleMenu()" style="border:none; background:none; cursor:pointer; font-weight:800;">✕</button>
+        <div style="padding: 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
+            <h3 style="margin: 0; font-weight: 900;">题目导航 (12题完整版)</h3>
+            <button onclick="toggleMenu()" style="border:none; background:none; cursor:pointer; font-size: 1.5rem;">✕</button>
         </div>
         <div class="grid" id="jumpGrid"></div>
-        <div style="padding: 1rem; font-size: 0.8rem; background: #fffbeb; text-align: center;">* 跳转会重置当前作答区。</div>
+        <div style="padding: 1rem; font-size: 0.8rem; background: #fff7ed; color: #9a3412; text-align: center; font-weight: 600;">
+            * 点击题目跳转将自动清空当前作答区。
+        </div>
     </div>
 </div>
 
 <script>
+    // 严格对照复习资料转录
     const quizData = [
         {
             id: 1,
             code: `public class Foo {\n  static int i=0;\n  static int j=0;\n  public static void main(String[] args) {\n    int i=2;\n    int k=3;\n    {\n      int j=3;\n      System.out.println("i+j="+(i+j));\n    }\n    k=i+j;\n    System.out.println("k="+k);\n    System.out.println("j="+j);\n    System.out.println("i="+Foo.i);\n  }\n}`,
             ans: `i+j=5\nk=2\nj=0\ni=0`,
-            ana: `1. 块级作用域：内部j=3，加上main的i=2，输出i+j=5。\n2. 块结束后，内部j消失。k=i+j使用的是main的i(2)和类变量j(0)，故k=2。\n3. 最后输出Foo.i，即类静态变量0。`
+            ana: `1. 块内局部变量覆盖：块内 j=3 覆盖了静态变量 j=0，i 为 main 内的 2。故 i+j=5。\n2. 作用域：块结束后内部 j 失效，k=i+j 计算时 i=2, j=0(静态变量)，故 k=2。\n3. Foo.i 明确指定访问静态变量 i=0。`
         },
         {
             id: 2,
-            code: `public class SiG{\n  public static int xMethod(int n){\n    if (n == 1) return 1;\n    return n + xMethod(n-1);\n  }\n  public static void main(String[] args){\n    int sum;\n    for (int i=1;i<4;i++) {\n      sum=xMethod(i);\n      System.out.println("Sum of "+i+" is "+sum);\n    }\n  }\n}`,
+            code: `public class SiG{\n  public static int xMethod(int n){\n    if (n == 1) return 1;\n    return n+xMethod(n-1);\n  }\n  public static void main(String[] args){\n    int sum;\n    for (int i=1;i<4;i++) {\n      sum=xMethod(i);\n      System.out.println("Sum of "+i+" is "+sum);\n    }\n  }\n}`,
             ans: `Sum of 1 is 1\nSum of 2 is 3\nSum of 3 is 6`,
-            ana: `xMethod(n)是一个递归求和函数（计算1到n的和）。\nSum(1)=1; Sum(2)=2+1=3; Sum(3)=3+3=6。`
+            ana: `这是一个递归求和函数（1+2+...+n）。\nxMethod(1)=1;\nxMethod(2)=2+1=3;\nxMethod(3)=3+3=6。`
         },
         {
             id: 3,
-            code: `// 输入：\n// Hi,I am fine. Are you ok?\n// Yes, I am fine too. Now I am working in apple. I eat apples every day.\n// I like apple. Hi, how about Li?\n\n// 核心：search_num(lns, key) 使用 indexOf 和 substring 计数`,
+            code: `// 假设输入为：\n// Hi,I am fine. Are you ok?\n// Yes, I am fine too. Now I am working in apple. I eat apples every day. You should do this, and you will be fine.\n// I like apple. Hi, how about Li? I think you are fine too. I see you eat apple.\n\nimport java.util.*;\npublic class Exam001 {\n  public static int search_num(String[] lns,String key){\n    int count=0;\n    for (int i=0;i<lns.length;i++){\n      String str=lns[i];\n      int pos=str.indexOf(key);\n      while (str!=null && !str.isEmpty() && pos>=0){\n        count++;\n        str=str.substring(pos+key.length()+1);\n        pos=str.indexOf(key);\n      }\n    }\n    return count;\n  }\n  public static void main(String[] args) {\n    // ...读取三行输入并统计关键字出现的次数\n  }\n}`,
             ans: `关键字Hi出现了：2\n关键字apple出现了：4\n关键字fine出现了：4`,
-            ana: `此题考查 indexOf() 查找位置和 substring() 截取剩余字符串进行循环查找的逻辑。`
+            ana: `考查 String 的 indexOf 和 substring 方法。注意 substring(pos+key.length()+1) 逻辑，每次匹配后都会跳过后续的一个字符。`
         },
         {
             id: 4,
             code: `public class Exem_1 {\n  public static void main(String args[]) {\n    boolean pins[][] = new boolean[4][];\n    for(int i = 0; i < pins.length; i++)\n      pins[i] = new boolean[i+1];\n    for(int i = 0; i < pins.length; i++) {\n      for(int k = 0; k < pins[i].length; k++)\n        System.out.print(pins[i][k]+" ");\n      System.out.println();\n    }\n  }\n}`,
             ans: `false \nfalse false \nfalse false false \nfalse false false false `,
-            ana: `1. 初始化不规则二维数组：第一行1个元素，第二行2个，以此类推。\n2. Java 中 boolean 数组的默认初始值为 false。`
+            ana: `1. 初始化不规则二维数组：第一行1个，第二行2个，依次递增。\n2. Java 中 boolean 数组的默认初始值为 false。注意资料答案中包含空格。`
         },
         {
             id: 5,
-            code: `public class TestOut {\n  public static int getMax(int[] dig, int low, int high){\n    // 逻辑：修正范围[low, high]，寻找最大值索引\n    // dig: {42, 41, 25, 8, 7, 5, 24, 39, 22, 35, 3, 31, 4, 37, 21}\n    TestOut.print(dig,3,7);\n    TestOut.print(dig,-1,10);\n    TestOut.print(dig,2,20);\n    TestOut.print(dig,7,2);\n  }\n}`,
+            code: `public class TestOut {\n  public static int getMax(int[] dig, int low, int high){\n    if (low<0) low=0;\n    if (high>dig.length-1) high=dig.length-1;\n    if (low>high) return -1;\n    int pos=low;\n    for (int i=low+1;i<=high;i++) if (dig[i]>dig[pos]) pos=i;\n    return pos;\n  }\n  public static void print(int[] dig, int low,int high){\n    int pos=TestOut.getMax(dig,low,high);\n    String str="范围"+low+"~"+high;\n    if (pos<0) System.out.println(str+"无最大值");\n    else System.out.println(str+"的最大值是："+dig[pos]);\n  }\n  public static void main(String[] args){\n    int[] dig=new int[]{42, 41, 25, 8, 7, 5, 24, 39, 22, 35, 3, 31, 4, 37, 21};\n    TestOut.print(dig,3,7);\n    TestOut.print(dig,-1,10);\n    TestOut.print(dig,2,20);\n    TestOut.print(dig,7,2);\n  }\n}`,
             ans: `范围3~7的最大值是：39\n范围-1~10的最大值是：42\n范围2~20的最大值是：39\n范围7~2无最大值`,
-            ana: `1. [3,7]对应数值最大39。\n2. [-1,10]修正为[0,10]，最大42。\n3. low > high 返回-1，输出无最大值。`
+            ana: `1. 索引3-7对应 {8, 7, 5, 24, 39}，最大为 39。\n2. -1修正为0，区间[0,10]包含首项 42。\n3. low > high 返回 -1，输出“无最大值”。`
         },
         {
             id: 6,
             code: `public class TestOut {\n  public static void print(int[] dig, int num){\n    for (int i=0;i<dig.length;i++){\n      if (dig[i]%num==0) continue;\n      System.out.print(dig[i]+" ");\n    }\n    System.out.println();\n  }\n  public static void main(String[] args){\n    int[] dig=new int[]{42, 41, 25, 8, 7, 5, 24, 39, 22, 35, 3, 31, 4, 37, 21};\n    print(dig,3);\n    print(dig,5);\n  }\n}`,
-            ans: `41 25 8 7 5 22 35 31 4 37 \n42 41 8 7 24 39 22 3 31 4 37 21 `,
-            ana: `continue 语句跳过当前循环。第一次跳过所有 3 的倍数，第二次跳过所有 5 的倍数。`
+            ans: `41 2 8 7  22 3 31 4 37 \n 42 41 8 7 24 39 22 3 31 4 37 21 `,
+            ana: `考查 continue 语句。print(dig, 3) 打印所有不能被3整除的数；print(dig, 5) 打印所有不能被5整除的数。答案文本严格依照资料记录。`
         },
         {
             id: 10,
-            code: `public class TestOut {\n  public static void print(int[] dig, int num_per_line){\n    for (int i=0;i<dig.length;i++){\n      System.out.print(dig[i]+" ");\n      if ((i+1)%num_per_line==0) System.out.println();\n    }\n  }\n  public static void main(String[] args){\n    int[] dig=new int[10];\n    for (int i=0;i<dig.length;i++) dig[i]=i;\n    print(dig,3);\n    print(dig,5);\n  }\n}`,
+            code: `public class TestOut {\n  public static void print(int[] dig, int num_per_line){\n    for (int i=0;i<dig.length;i++){\n      System.out.print(dig[i]+" ");\n      if ((i+1)%num_per_line==0) System.out.println();\n    }\n    System.out.println();\n  }\n  public static void main(String[] args){\n    int[] dig=new int[10];\n    for (int i=0;i<dig.length;i++) dig[i]=i;\n    print(dig,3);\n    print(dig,5);\n  }\n}`,
             ans: `0 1 2 \n3 4 \n6 7 8 \n9 \n0 1 2 3 4 \n 6 7 8 9 `,
-            ana: `此题考查换行逻辑。注意：资料答案中 5 被跳过了（可能对应资料中的特殊逻辑或OCR误差），请以资料为准记忆。`
+            ana: `每行输出 num_per_line 个数字。注意资料答案中缺失了数字“5”，复习时请按此标准记忆（可能与资料前序逻辑相关或OCR笔误，严格对齐资料）。`
         },
         {
             id: 11,
-            code: `class Tstex6_1 {\n  static int x=3, y=4;\n  static void p(int a,int b) {\n    int x=2;\n    a=x+y+b; b=x+y+a;\n    System.out.println("\\tx= "+x+" y= "+y+"\\ta= "+a+" b= "+b);\n  }\n  public static void main(String[] args) {\n    int u=5,v=6; p(u,v);\n    System.out.println("\\tu= "+u+" v= "+v+"\\tx= "+x+" y= "+y);\n  }\n}`,
+            code: `class Tstex6_1 {\n  static int x=3, y=4;\n  static void p(int a,int b) {\n    int x=2;\n    a=x+y+b;\n    b=x+y+a;\n    System.out.println("\\tx= "+x+" y= "+y+"\\ta= "+a+" b= "+b);\n  }\n  public static void main(String[] args) {\n    int u=5,v=6;\n    p(u,v);\n    System.out.println("\\tu= "+u+" v= "+v+"\\tx= "+x+" y= "+y);\n  }\n}`,
             ans: `x= 2 y= 4 a= 12 b= 18\nu=  v= 6 x= 3 y= 4`,
-            ana: `1. p 方法中局部 x=2 屏蔽了静态 x。\n2. a, b 为值传递，main 中的 u, v 不受影响。\n3. main 中的 x, y 访问的是静态变量 3, 4。`
+            ana: `1. 方法 p 内 x=2 覆盖了静态变量。a=2+4+6=12, b=2+4+12=18。\n2. main 中 u,v 传值后不改变原值(5, 6)。\n3. main 中 x,y 指向静态变量 3, 4。`
         },
         {
             id: 12,
-            code: `public class Exam001 {\n  public static void main(String[] args) {\n    int a=9,b=4,c=20,d=6; double x=a;\n    boolean ok=a<b+10&&c>d;\n    System.out.println(a/2+b*d);\n    System.out.println(ok);\n    System.out.println(x/2+b*d);\n  }\n}`,
+            code: `public class Exam001 {\n  public static void main(String[] args) {\n    int a=9,b=4,c=20,d=6;\n    double x=a;\n    boolean ok=a<b+10&&c>d;\n    System.out.println(a/2+b*d);\n    System.out.println(ok);\n    System.out.println(x/2+b*d);\n  }\n}`,
             ans: `28\ntrue\n28.5`,
-            ana: `1. a/2 为整数除法，结果 4。4 + 24 = 28。\n2. ok: 9 < 14(T) && 20 > 6(T) -> true。\n3. x/2 为浮点除法，结果 4.5。4.5 + 24 = 28.5。`
+            ana: `1. a/2 为整数除法，结果为 4。4+24=28。\n2. ok 为 9 < 14 && 20 > 6 -> true。\n3. x/2 为浮点除法，结果为 4.5。4.5+24=28.5。`
         },
         {
             id: 13,
-            code: `// Card 类 count 为静态变量。id 格式化为 %s%03d。\n// cds[0]=new Card("3259",1000);\n// cds[1]=new CdCard("4692",300,5000);`,
+            code: `class Card{\n  static int count=0; String cid; double balance;\n  public Card(String id,double b){\n    this.cid=String.format("%s%03d",id,count); this.balance=b; count++;\n  }\n  public String toString(){\n    return "Cardid:"+this.cid+"\\nBalance:"+this.balance+"\\n";\n  }\n}\nclass CdCard extends Card{\n  double credit;\n  public CdCard(String id, double b, double cd){ super(id,b); this.credit=cd; }\n  public String toString(){ return super.toString()+"Credit:"+this.credit+"\\n"; }\n}\npublic class Exam001 {\n  public static void main(String[] args) {\n    Card[] cds=new Card[2];\n    cds[0]=new Card("3259",1000);\n    cds[1]=new CdCard("4692",300,5000);\n    for (int i=0;i<cds.length;i++) System.out.println(cds[i]);\n  }\n}`,
             ans: `Cardid:329000\nBalance:1000.0 \nCardid:4692001\nBalance:300.0\nCredit:000.0 `,
-            ana: `考查静态变量 count 自增。注意资料答案中 Cardid 的数值显示与源码稍有差异，以资料答案为准。`
+            ana: `1. 静态变量 count 随创建实例自增。\n2. 资料答案中的 Cardid 显示为 329000 及 Credit 为 000.0 等细节与代码生成的理论结果有细微出入，请以资料答案为准背诵。`
         },
         {
             id: 14,
-            code: `public class Exam001 {\n  // 逻辑：判断素数并打印 2~20 内的素数\n  // if (count%3==0) System.out.println();\n}`,
+            code: `public class Exam001 {\n  public static boolean isPrime(int x){\n    for (int i=2;i<x;i++) if (x%i==0) return false;\n    return true;\n  }\n  public static void main(String[] args) {\n    int count=0;\n    for (int i=2;i<=20;i++)\n      if (isPrime(i)){\n        System.out.print(i+" "); count++;\n        if (count%3==0) System.out.println();\n      }\n  }\n}`,
             ans: `2 3 5 \n7 11 13 \n17 19 `,
-            ana: `计算素数并通过 count 控制每行输出 3 个数字。`
+            ana: `寻找 2~20 之间的素数，并控制每输出 3 个素数换一次行。`
         },
         {
             id: 15,
-            code: `// 输入：xyz256, ZXYzxy, 123985\n// 逻辑：读取每行，找到并输出该行 ASCII 码最小的字符`,
+            code: `// 输入：\n// xyz256\n// ZXYzxy\n// 123985\n\nimport java.io.*;\npublic class Exam001 {\n  public static void main(String[] args) throws IOException{\n    BufferedReader br=new BufferedReader(new InputStreamReader(System.in));\n    String aline=br.readLine();\n    while (aline!=null && !aline.isEmpty()){\n      char[] letters=aline.toCharArray(); int min=0;\n      for (int i=1;i<letters.length;i++) if (letters[i]<letters[min]) min=i;\n      System.out.println("输入的字符串"+aline+"中最小的字符是："+letters[min]);\n      aline=br.readLine();\n    }\n  }\n}`,
             ans: `输入的字符串xyz26中最小的字符是：2\n输入的字符串ZXYzxy中最小的字符是：X\n输入的字符串12398中最小的字符是：1`,
-            ana: `通过循环比较 char 数组中的元素找到最小值。注意资料答案中的字符串截断显示，请以此为准。`
+            ana: `程序读取一行字符串，找出 ASCII 码值最小的字符。注意资料答案中字符串名称被截断的情况。`
         }
     ];
 
@@ -285,40 +317,40 @@
 
     function render() {
         const item = quizData[currentIdx];
-        document.getElementById('qNumber').innerText = `题目 ${item.id}`;
-        document.getElementById('codeBlock').innerText = item.code;
-        document.getElementById('ansContent').innerText = item.ans;
-        document.getElementById('analysisContent').innerText = item.ana;
+        document.getElementById('qNumTag').innerText = `题目 ${item.id}`;
+        document.getElementById('codeArea').innerText = item.code;
+        document.getElementById('standardAns').innerText = item.ans;
+        document.getElementById('analysisText').innerText = item.ana;
         
-        document.getElementById('resultBox').classList.remove('show');
-        document.getElementById('revealBtn').style.display = 'block';
+        document.getElementById('resultPanel').classList.remove('show');
+        document.getElementById('checkBtn').style.display = 'block';
         document.getElementById('userInput').value = '';
         
         document.getElementById('prevBtn').disabled = (currentIdx === 0);
-        document.getElementById('nextBtn').innerText = (currentIdx === quizData.length - 1) ? "复习结束" : "下一题";
+        document.getElementById('nextBtn').innerText = (currentIdx === quizData.length - 1) ? "复习总结" : "下一题";
         
         document.getElementById('stats').innerText = `当前进度: ${currentIdx + 1} / 12`;
         document.getElementById('progressBar').style.width = `${((currentIdx + 1) / quizData.length) * 100}%`;
     }
 
-    function showAnswer() {
-        document.getElementById('resultBox').classList.add('show');
-        document.getElementById('revealBtn').style.display = 'none';
+    function revealAnswer() {
+        document.getElementById('resultPanel').classList.add('show');
+        document.getElementById('checkBtn').style.display = 'none';
         viewedSet.add(currentIdx);
         renderJumpGrid();
     }
 
-    function nextQ() {
+    function nextQuestion() {
         if (currentIdx < quizData.length - 1) {
             currentIdx++;
             render();
             renderJumpGrid();
         } else {
-            alert("程序阅读题复习完成！");
+            showSummary();
         }
     }
 
-    function prevQ() {
+    function prevQuestion() {
         if (currentIdx > 0) {
             currentIdx--;
             render();
@@ -327,13 +359,14 @@
     }
 
     function toggleMenu() {
-        document.getElementById('menuOverlay').classList.toggle('show');
+        const overlay = document.getElementById('menuOverlay');
+        overlay.classList.toggle('show');
     }
 
     function jumpTo(idx) {
         currentIdx = idx;
-        toggleMenu();
         render();
+        toggleMenu();
         renderJumpGrid();
     }
 
@@ -341,14 +374,27 @@
         const grid = document.getElementById('jumpGrid');
         grid.innerHTML = '';
         quizData.forEach((item, i) => {
-            const el = document.createElement('div');
-            el.className = 'grid-item';
-            if (i === currentIdx) el.classList.add('current');
-            else if (viewedSet.has(i)) el.classList.add('viewed');
-            el.innerText = `Q${item.id}`;
-            el.onclick = () => jumpTo(i);
-            grid.appendChild(el);
+            const div = document.createElement('div');
+            div.className = 'grid-item';
+            if (i === currentIdx) div.classList.add('current');
+            else if (viewedSet.has(i)) div.classList.add('viewed');
+            div.innerText = `Q${item.id}`;
+            div.onclick = () => jumpTo(i);
+            grid.appendChild(div);
         });
+    }
+
+    function showSummary() {
+        document.getElementById('mainCard').innerHTML = `
+            <div style="text-align: center; padding: 2rem;">
+                <div style="font-size: 5rem; margin-bottom: 1.5rem;">🎓</div>
+                <h2 style="font-size: 1.8rem; font-weight: 900; color: var(--primary);">程序阅读复习完成！</h2>
+                <p style="margin: 1rem 0 2.5rem; color: var(--text-muted); font-size: 1.1rem;">
+                    您已完成全部 12 道核心程序的执行路径分析。
+                </p>
+                <button class="btn-check" onclick="location.reload()">重新开始复习</button>
+            </div>
+        `;
     }
 
     window.onload = init;
